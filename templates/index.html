@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ title }}</title>
+    <link href="/assets/stylesheets/main.css" rel="stylesheet">
+  </head>
+  <body>
+    <header class="topbar">
+      {% if let Some(logout_link) = logout_link %}
+        <a class="logout" href="{{ logout_link }}">Se déconnecter</a>
+      {% endif %}
+    </header>
+
+    <main class="portal">
+      <section class="hero">
+        <p class="brand">{{ title }}</p>
+
+        {% if let Some(user) = user %}
+        <h1 id="greeting" data-user="{{ user.name }}">Bonjour</h1>
+        {% else %}
+        <h1 id="greeting">Bonjour</h1>
+        {% endif %}
+        <p class="datetime"><time id="clock"></time></p>
+        <p id="weather" class="weather" hidden></p>
+
+        {% if let Some(user) = user %}
+          <p class="identity">
+            {{ user.email.unwrap_or("") }}
+
+            {% if let Some(groups) = user.groups %}
+              · {{ groups }}
+            {% endif %}
+          </p>
+        {% endif %}
+      </section>
+
+      <form class="search" role="search">
+        <label class="visually-hidden" for="search">Rechercher une application</label>
+        <input id="search" type="search" placeholder="Rechercher une application…" autocomplete="off" autofocus>
+      </form>
+
+      <div id="sections">
+        {% for section in sections %}
+          <section class="section" data-category="{{ section.category }}">
+            <h2>{{ section.category }}</h2>
+            <div class="apps">
+              {% for app in section.apps %}
+                <a
+                  class="app"
+                  href="{{ app.href }}"
+                  data-name="{{ app.name }}"
+                  data-category="{{ app.category }}"
+                  data-description="{{ app.description }}"
+                >
+                  {% if !app.icon.is_empty() %}
+                    <img src="{{ app.icon }}" alt="">
+                  {% else %}
+                    <span class="monogram" aria-hidden="true">{{ app.monogram() }}</span>
+                  {% endif %}
+                  <span class="app__text">
+                    <span class="app__name">{{ app.name }}</span>
+                    <small>{{ app.description }}</small>
+                  </span>
+                </a>
+              {% endfor %}
+            </div>
+          </section>
+        {% endfor %}
+      </div>
+
+      <p id="empty" class="empty" hidden>Aucune application</p>
+    </main>
+
+    <script src="/assets/scripts/portal.js"></script>
+  </body>
+</html>

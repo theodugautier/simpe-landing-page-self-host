@@ -1,0 +1,10 @@
+[package]
+name = "Simple-Self-Host-Landing-Page"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+askama = "0.16.1"
+rouille = "3"
+serde = { version = "1.0.229", features = ["derive"] }
+toml = "1.2.3"

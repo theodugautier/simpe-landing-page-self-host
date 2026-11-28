@@ -1,0 +1,97 @@
+title = "Simple Landing Page"
+# Lien pour se deconnecter, Ne pas mettre si pas de deconnexion
+# logout_link = ""
+
+user_management = "HttpHeader"
+
+# List des applications qui vont s'afficher
+[[apps]]
+name = "FreshRss"
+href = "https://www.fuck-le-rn.com"
+icon = "/assets/images/freshrss.png"
+category = "Medias"
+description = "Lecteur de flux RSS"
+
+[[apps]]
+name = "Radicale"
+href= ""
+icon = "/assets/images/radicale.svg"
+category = "Organisation"
+description = "Calendrier et contacts"
+
+[[apps]]
+name = "Forgejo"
+href = ""
+icon = "/assets/images/Forgejo.png"
+category = "Organisation"
+description = "giteub alternatif"
+
+[[apps]]
+name = "LLDAP"
+href = ""
+icon = "/assets/images/lldap.png"
+category = "Infrastructure"
+description = "Comptes"
+
+[[apps]]
+name = "Uptime Kuma"
+href = ""
+icon = "/assets/images/uptime-kuma.png"
+category = "Infrastructure"
+description = "Monitoring des services"
+
+[[apps]]
+name = "Netdata"
+href = ""
+icon = "/assets/images/netdata.png"
+category = "Infrastructure"
+description = "Monitoring du serveur"
+
+[[apps]]
+name = "Pi-Hole"
+href = ""
+icon = "/assets/images/pi-hole.png"
+category = "Infrastructure"
+description = "Nik les pubs (Bloqueur DNS)"
+
+[[apps]]
+name = "Endurain"
+href = ""
+icon = "/assets/images/endurain.png"
+category = "Sport"
+description = "Suivi des activités sportives"
+
+[[apps]]
+name = "OpenGym"
+href = ""
+icon = "/assets/images/openGym.png"
+category = "Sport"
+description = "Séances de musculation"
+
+[[apps]]
+name = "Mealie"
+href = ""
+icon = "/assets/images/mealie.svg"
+category = "Organisation"
+description = "Miam miam miam"
+
+[[apps]]
+name = "Oxicloud"
+href = ""
+icon = "/assets/images/oxicloud-logo.png"
+category = "Organisation"
+description = "LE nuage"
+
+[[apps]]
+name = "Vault"
+href = "https://vault.morlaer.netlib.re"
+icon = ""
+category = "Organisation"
+description = "Password Managers"
+
+[[apps]]
+name = "Bento PDF"
+href = ""
+icon = "/assets/images/bento-pdf.png"
+category = "Organisation"
+description = "Editeur/Signeur/Tools de PDF"
